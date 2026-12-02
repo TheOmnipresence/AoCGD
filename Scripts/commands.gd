@@ -1,11 +1,39 @@
 class_name Commands extends RefCounted
 
 
+const DESCRIPTIONS: Dictionary[String, String] = {
+	"help": "displays this list",
+	"id [lb]code[rb]": "stores your identification code into the current profile",
+	"profile [lb]prof_name[rb]": "switches the profile to the one with prof_name, or makes a new one",
+	"folder": "opens the file location of the stored data",
+}
+
 var main: Main
 
 
 func _init(main_ref: Main) -> void:
 	main = main_ref
+
+
+func help() -> Callable:
+	var string: String = ""
+	var key_length: int = 0
+	for key in DESCRIPTIONS:
+		var replaced = _replace_brackets(key)
+		if replaced.length() > key_length:
+			key_length = replaced.length()
+	
+	for key in DESCRIPTIONS:
+		string += key + ":"
+		for i in range(key_length - _replace_brackets(key).length() + 1):
+			string += " "
+		string += DESCRIPTIONS[key] + "\n\n"
+	string.trim_suffix("\n")
+	return main.log_message.bind(string, Color.GOLD)
+
+
+func _replace_brackets(input: String) -> String:
+	return input.replace("[lb]", "[").replace("[rb]", "]")
 
 
 func id(code: String) -> Callable:

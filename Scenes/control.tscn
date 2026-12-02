@@ -147,7 +147,7 @@ corner_detail = 6
 
 [sub_resource type="Theme" id="Theme_cgmvo"]
 default_font = ExtResource("1_cgmvo")
-default_font_size = 30
+default_font_size = 20
 Button/colors/font_color = Color(0, 1, 0, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)

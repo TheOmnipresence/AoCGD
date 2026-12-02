@@ -27,6 +27,7 @@ func log_message(message: Variant = "", color := Color.GREEN) -> void:
 	var text := str(message)
 	var bbcode := "[color=%s]%s[/color]"
 	bbcode = bbcode % [color.to_html(false), text]
+	print_rich(bbcode)
 	$VBoxContainer/RichTextLabel.append_text(bbcode + "\n")
 
 
@@ -79,7 +80,7 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 			var split := new_text.split(" ")
 			action = log_day.bind(split[0], split[1])
 		elif cmd in commands and not cmd.begins_with("_"):
-			commands.callv(cmd, parameters)
+			action = commands.callv(cmd, parameters)
 		else:
 			log_message(new_text)
 			used = false
