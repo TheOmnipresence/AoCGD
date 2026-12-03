@@ -6,6 +6,8 @@ var year: int = 2026
 var days := Days.new(self)
 
 var commands := Commands.new(self)
+var past_entries: Array[String]
+var past_entry_index: int
 
 var profile: Profile = null
 
@@ -21,6 +23,13 @@ func _ready() -> void:
 	
 	log_message("AoCGD Version " + ProjectSettings.get_setting("application/config/version"))
 	log_message()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("up"):
+		move_past_entry(1)
+	elif event.is_action_pressed("down"):
+		move_past_entry(-1)
 
 
 func log_message(message: Variant = "", color := Color.GREEN) -> void:
@@ -90,7 +99,22 @@ func _on_line_edit_text_submitted(new_text: String) -> void:
 		if not action.is_null():
 			action.call()
 	
+	past_entry_index = -1
+	past_entries.push_front(new_text)
 	$VBoxContainer/LineEdit.clear()
+
+
+func move_past_entry(by: int) -> void:
+	past_entry_index += by
+	if past_entry_index < -1:
+		past_entry_index = -1
+	elif past_entry_index >= past_entries.size():
+		past_entry_index = past_entries.size() - 1
+	if past_entry_index == -1:
+		$VBoxContainer/LineEdit.clear()
+	else:
+		$VBoxContainer/LineEdit.text = past_entries[past_entry_index]
+		$VBoxContainer/LineEdit.caret_column = len($VBoxContainer/LineEdit.text)
 
 
 static func _get_sect(id: String, idx: int) -> int:
