@@ -1,8 +1,6 @@
 class_name Main extends Control
 
 
-var year: int = 2026
-
 var days := Days.new(self)
 
 var commands := Commands.new(self)
@@ -53,7 +51,7 @@ func queue_day_input(day: int, part: int = 0):
 		return
 	
 	$HTTPRequest.request_completed.connect(request_done.bind(day, part), ConnectFlags.CONNECT_ONE_SHOT)
-	$HTTPRequest.request("https://adventofcode.com/%d/day/%d/input" % [year, day], ["Cookie: session=" + profile.code])
+	$HTTPRequest.request("https://adventofcode.com/%d/day/%d/input" % [profile.year, day], ["Cookie: session=" + profile.code])
 
 
 func request_done(_r: int, _r_c: int, _h: PackedStringArray, body: PackedByteArray, day: int, part: int = 0) -> void:

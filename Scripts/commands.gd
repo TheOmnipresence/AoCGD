@@ -6,6 +6,7 @@ const DESCRIPTIONS: Dictionary[String, String] = {
 	"id [lb]code[rb]": "stores your identification code into the current profile",
 	"profile [lb]prof_name[rb]": "switches the profile to the one with prof_name, or makes a new one",
 	"folder": "opens the file location of the stored data",
+	"year [lb]value[rb]": "sets the year to value",
 }
 
 var main: Main
@@ -58,3 +59,15 @@ func profile(prof_name: String) -> Callable:
 func folder() -> Callable:
 	OS.shell_open(ProjectSettings.globalize_path("user://Data"))
 	return Callable()
+
+
+func year(input: String) -> Callable:
+	var value: int
+	var invalid := main.log_error.bind("'%s' is not a valid year" % input)
+	if not input.is_valid_int():
+		return invalid
+	value = input.to_int()
+	if value < 2000:
+		return invalid
+	main.profile.year = value
+	return main.log_message.bind("Set year to: " + str(value))
