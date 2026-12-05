@@ -21,6 +21,9 @@ func _ready() -> void:
 	
 	log_message("AoCGD Version " + ProjectSettings.get_setting("application/config/version"))
 	log_message()
+	
+	#$HTTPRequest.request_completed.connect(func (_r, _r_c, _h, body): log_message(body.get_string_from_utf8()), CONNECT_ONE_SHOT)
+	#$HTTPRequest.request("https://adventofcode.com/2026/day/4")
 
 
 func _input(event: InputEvent) -> void:
@@ -42,21 +45,27 @@ func log_error(error: String, color := Color.RED) -> void:
 	log_message("ERROR" if error.is_empty() else ("ERROR: " + error), color)
 
 
-func queue_day_input(day: int, part: int = 0):
-	log_message("--- Day #%d ---" % day, Color.BLUE)
+func queue_day_input(day: int, part: int = 0, run := true):
+	if run:
+		log_message("--- Day #%d ---" % day, Color.BLUE)
+	else:
+		log_message("Puzzle input for day %d:" % day, Color.AQUA)
 	
 	if profile.code.is_empty():
 		log_error("No identification code entered")
 		log_message("Set code by using \"id [code here]\"")
 		return
 	
-	$HTTPRequest.request_completed.connect(request_done.bind(day, part), ConnectFlags.CONNECT_ONE_SHOT)
+	$HTTPRequest.request_completed.connect(request_done.bind(day, part, run), ConnectFlags.CONNECT_ONE_SHOT)
 	$HTTPRequest.request("https://adventofcode.com/%d/day/%d/input" % [profile.year, day], ["Cookie: session=" + profile.code])
 
 
-func request_done(_r: int, _r_c: int, _h: PackedStringArray, body: PackedByteArray, day: int, part: int = 0) -> void:
-	log_message(call_day(create_id(day, part), body.get_string_from_utf8()))
-	log_message()
+func request_done(_r: int, _r_c: int, _h: PackedStringArray, body: PackedByteArray, day: int, part: int = 0, run := true) -> void:
+	if run:
+		log_message(call_day(create_id(day, part), body.get_string_from_utf8()))
+		log_message()
+	else:
+		log_message(body.get_string_from_utf8(), Color.AZURE)
 
 
 func get_ints(stringified: String) -> Array[int]:

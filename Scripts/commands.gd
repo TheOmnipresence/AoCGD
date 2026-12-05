@@ -7,6 +7,7 @@ const DESCRIPTIONS: Dictionary[String, String] = {
 	"profile [lb]prof_name[rb]": "switches the profile to the one with prof_name, or makes a new one",
 	"folder": "opens the file location of the stored data",
 	"year [lb]value[rb]": "sets the year to value",
+	"puzzle_input [lb]day[rb]": "logs the puzzle input for day",
 }
 
 var main: Main
@@ -71,3 +72,14 @@ func year(input: String) -> Callable:
 		return invalid
 	main.profile.year = value
 	return main.log_message.bind("Set year to: " + str(value))
+
+
+func puzzle_input(day: String): 
+	var value: int
+	var invalid := main.log_error.bind("'%s' is not a valid day" % day)
+	if not day.is_valid_int():
+		return invalid
+	value = day.to_int()
+	if value < 1 or value > 31:
+		return invalid
+	return main.queue_day_input.bind(value, 0, false)
