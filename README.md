@@ -9,7 +9,7 @@ This is a library/tool for completing [Advent of Code](https://adventofcode.com)
 - Create a new script that holds a `Days` class that extends `DaysClass`
 - Name your day solutions `day_[num]`, and the part solutions `day_[num]_part_[other_num]`
 - The day solutions should `main.log_message` the part 1 solution, and return the part 2 solution.
-- All day and day part solutions should have one string parameter with a default value.
+- All day and day part solutions should have one string parameter with a default value. This is the input.
 
 ## Usage
 - Firstly, get your session identification code from advent of code (inspect the page, go to cookies, and copy the value under "session")
